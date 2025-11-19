@@ -63,7 +63,7 @@ databaseChangeLog:
                   valueComputed: (SELECT id FROM preference_questions WHERE field_name = 'diet_type')
               - column:
                   name: option_key
-                  value: VEGETARIAN
+                  value: 1
               - column:
                   name: option_text
                   value: Вегетарианское
@@ -85,7 +85,7 @@ databaseChangeLog:
                   valueComputed: (SELECT id FROM preference_questions WHERE field_name = 'diet_type')
               - column:
                   name: option_key
-                  value: VEGAN
+                  value: 2
               - column:
                   name: option_text
                   value: Веганское
@@ -107,7 +107,7 @@ databaseChangeLog:
                   valueComputed: (SELECT id FROM preference_questions WHERE field_name = 'diet_type')
               - column:
                   name: option_key
-                  value: REGULAR
+                  value: 3
               - column:
                   name: option_text
                   value: Обычное (без ограничений)
@@ -129,7 +129,7 @@ databaseChangeLog:
                   valueComputed: (SELECT id FROM preference_questions WHERE field_name = 'diet_type')
               - column:
                   name: option_key
-                  value: NO_PREFERENCE
+                  value: 4
               - column:
                   name: option_text
                   value: Без предпочтений

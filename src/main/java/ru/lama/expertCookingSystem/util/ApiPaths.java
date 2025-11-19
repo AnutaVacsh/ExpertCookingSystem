@@ -29,4 +29,9 @@ public class ApiPaths {
   public static final String RECIPES_ID = "/{recipeId}";
   public static final String RECIPES_RATING = "/{recipeId}/rating";
   public static final String RECIPES_BATCH = "/batch";
+
+  // Preference test paths
+  public static final String PREFERENCE_TEST = "/api/preference-test";
+  public static final String PREFERENCE_TEST_QUESTIONS = "/questions";
+  public static final String PREFERENCE_TEST_SUBMIT = "/submit";
 }
