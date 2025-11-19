@@ -1,0 +1,460 @@
+databaseChangeLog:
+  - changeSet:
+      id: 012-insert-preference-questions-data
+      author: lama
+      changes:
+        - insert:
+            tableName: preference_questions
+            columns:
+              - column:
+                  name: field_name
+                  value: diet_type
+              - column:
+                  name: question_text
+                  value: Какой тип питания вы предпочитаете?
+              - column:
+                  name: question_type
+                  value: SINGLE
+              - column:
+                  name: sort_order
+                  value: 1
+
+        - insert:
+            tableName: preference_questions
+            columns:
+              - column:
+                  name: field_name
+                  value: allergies
+              - column:
+                  name: question_text
+                  value: Есть ли у вас аллергии или непереносимости?
+              - column:
+                  name: question_type
+                  value: MULTIPLE
+              - column:
+                  name: sort_order
+                  value: 2
+
+        - insert:
+            tableName: preference_questions
+            columns:
+              - column:
+                  name: field_name
+                  value: excluded_ingredients
+              - column:
+                  name: question_text
+                  value: Какие ингредиенты не любите или исключаете?
+              - column:
+                  name: question_type
+                  value: MULTIPLE
+              - column:
+                  name: sort_order
+                  value: 3
+
+  - changeSet:
+      id: 012-insert-diet-type-options
+      author: lama
+      changes:
+        - insert:
+            tableName: question_options
+            columns:
+              - column:
+                  name: question_id
+                  valueComputed: (SELECT id FROM preference_questions WHERE field_name = 'diet_type')
+              - column:
+                  name: option_key
+                  value: VEGETARIAN
+              - column:
+                  name: option_text
+                  value: Вегетарианское
+              - column:
+                  name: emoji
+                  value: "🥗"
+              - column:
+                  name: is_default
+                  value: false
+              - column:
+                  name: sort_order
+                  value: 1
+
+        - insert:
+            tableName: question_options
+            columns:
+              - column:
+                  name: question_id
+                  valueComputed: (SELECT id FROM preference_questions WHERE field_name = 'diet_type')
+              - column:
+                  name: option_key
+                  value: VEGAN
+              - column:
+                  name: option_text
+                  value: Веганское
+              - column:
+                  name: emoji
+                  value: "🌱"
+              - column:
+                  name: is_default
+                  value: false
+              - column:
+                  name: sort_order
+                  value: 2
+
+        - insert:
+            tableName: question_options
+            columns:
+              - column:
+                  name: question_id
+                  valueComputed: (SELECT id FROM preference_questions WHERE field_name = 'diet_type')
+              - column:
+                  name: option_key
+                  value: REGULAR
+              - column:
+                  name: option_text
+                  value: Обычное (без ограничений)
+              - column:
+                  name: emoji
+                  value: "🍖"
+              - column:
+                  name: is_default
+                  value: false
+              - column:
+                  name: sort_order
+                  value: 3
+
+        - insert:
+            tableName: question_options
+            columns:
+              - column:
+                  name: question_id
+                  valueComputed: (SELECT id FROM preference_questions WHERE field_name = 'diet_type')
+              - column:
+                  name: option_key
+                  value: NO_PREFERENCE
+              - column:
+                  name: option_text
+                  value: Без предпочтений
+              - column:
+                  name: emoji
+                  value: "🤷"
+              - column:
+                  name: is_default
+                  value: true
+              - column:
+                  name: sort_order
+                  value: 4
+
+  - changeSet:
+      id: 012-insert-allergies-options
+      author: lama
+      changes:
+        - insert:
+            tableName: question_options
+            columns:
+              - column:
+                  name: question_id
+                  valueComputed: (SELECT id FROM preference_questions WHERE field_name = 'allergies')
+              - column:
+                  name: option_key
+                  value: nuts
+              - column:
+                  name: option_text
+                  value: Орехи/арахис
+              - column:
+                  name: emoji
+                  value: "🌰"
+              - column:
+                  name: is_default
+                  value: false
+              - column:
+                  name: sort_order
+                  value: 1
+
+        - insert:
+            tableName: question_options
+            columns:
+              - column:
+                  name: question_id
+                  valueComputed: (SELECT id FROM preference_questions WHERE field_name = 'allergies')
+              - column:
+                  name: option_key
+                  value: lactose
+              - column:
+                  name: option_text
+                  value: Лактоза/молочные продукты
+              - column:
+                  name: emoji
+                  value: "🥛"
+              - column:
+                  name: is_default
+                  value: false
+              - column:
+                  name: sort_order
+                  value: 2
+
+        - insert:
+            tableName: question_options
+            columns:
+              - column:
+                  name: question_id
+                  valueComputed: (SELECT id FROM preference_questions WHERE field_name = 'allergies')
+              - column:
+                  name: option_key
+                  value: seafood
+              - column:
+                  name: option_text
+                  value: Морепродукты/рыба
+              - column:
+                  name: emoji
+                  value: "🦐"
+              - column:
+                  name: is_default
+                  value: false
+              - column:
+                  name: sort_order
+                  value: 3
+
+        - insert:
+            tableName: question_options
+            columns:
+              - column:
+                  name: question_id
+                  valueComputed: (SELECT id FROM preference_questions WHERE field_name = 'allergies')
+              - column:
+                  name: option_key
+                  value: citrus
+              - column:
+                  name: option_text
+                  value: Цитрусовые
+              - column:
+                  name: emoji
+                  value: "🍊"
+              - column:
+                  name: is_default
+                  value: false
+              - column:
+                  name: sort_order
+                  value: 4
+
+        - insert:
+            tableName: question_options
+            columns:
+              - column:
+                  name: question_id
+                  valueComputed: (SELECT id FROM preference_questions WHERE field_name = 'allergies')
+              - column:
+                  name: option_key
+                  value: gluten
+              - column:
+                  name: option_text
+                  value: Глютен
+              - column:
+                  name: emoji
+                  value: "🌾"
+              - column:
+                  name: is_default
+                  value: false
+              - column:
+                  name: sort_order
+                  value: 5
+
+        - insert:
+            tableName: question_options
+            columns:
+              - column:
+                  name: question_id
+                  valueComputed: (SELECT id FROM preference_questions WHERE field_name = 'allergies')
+              - column:
+                  name: option_key
+                  value: soy
+              - column:
+                  name: option_text
+                  value: Соя
+              - column:
+                  name: emoji
+                  value: "🫘"
+              - column:
+                  name: is_default
+                  value: false
+              - column:
+                  name: sort_order
+                  value: 6
+
+        - insert:
+            tableName: question_options
+            columns:
+              - column:
+                  name: question_id
+                  valueComputed: (SELECT id FROM preference_questions WHERE field_name = 'allergies')
+              - column:
+                  name: option_key
+                  value: sesame
+              - column:
+                  name: option_text
+                  value: Кунжут
+              - column:
+                  name: emoji
+                  value: "🎯"
+              - column:
+                  name: is_default
+                  value: false
+              - column:
+                  name: sort_order
+                  value: 7
+
+        - insert:
+            tableName: question_options
+            columns:
+              - column:
+                  name: question_id
+                  valueComputed: (SELECT id FROM preference_questions WHERE field_name = 'allergies')
+              - column:
+                  name: option_key
+                  value: NO_ALLERGIES
+              - column:
+                  name: option_text
+                  value: Нет аллергий
+              - column:
+                  name: emoji
+                  value: "❌"
+              - column:
+                  name: is_default
+                  value: true
+              - column:
+                  name: sort_order
+                  value: 8
+
+  - changeSet:
+      id: 012-insert-excluded-ingredients-options
+      author: lama
+      changes:
+        - insert:
+            tableName: question_options
+            columns:
+              - column:
+                  name: question_id
+                  valueComputed: (SELECT id FROM preference_questions WHERE field_name = 'excluded_ingredients')
+              - column:
+                  name: option_key
+                  value: mushrooms
+              - column:
+                  name: option_text
+                  value: Грибы
+              - column:
+                  name: emoji
+                  value: "🍄"
+              - column:
+                  name: is_default
+                  value: false
+              - column:
+                  name: sort_order
+                  value: 1
+
+        - insert:
+            tableName: question_options
+            columns:
+              - column:
+                  name: question_id
+                  valueComputed: (SELECT id FROM preference_questions WHERE field_name = 'excluded_ingredients')
+              - column:
+                  name: option_key
+                  value: onion
+              - column:
+                  name: option_text
+                  value: Лук
+              - column:
+                  name: emoji
+                  value: "🧅"
+              - column:
+                  name: is_default
+                  value: false
+              - column:
+                  name: sort_order
+                  value: 2
+
+        - insert:
+            tableName: question_options
+            columns:
+              - column:
+                  name: question_id
+                  valueComputed: (SELECT id FROM preference_questions WHERE field_name = 'excluded_ingredients')
+              - column:
+                  name: option_key
+                  value: olives
+              - column:
+                  name: option_text
+                  value: Оливки
+              - column:
+                  name: emoji
+                  value: "🫒"
+              - column:
+                  name: is_default
+                  value: false
+              - column:
+                  name: sort_order
+                  value: 3
+
+        - insert:
+            tableName: question_options
+            columns:
+              - column:
+                  name: question_id
+                  valueComputed: (SELECT id FROM preference_questions WHERE field_name = 'excluded_ingredients')
+              - column:
+                  name: option_key
+                  value: pickles
+              - column:
+                  name: option_text
+                  value: Маринованные огурцы
+              - column:
+                  name: emoji
+                  value: "🥒"
+              - column:
+                  name: is_default
+                  value: false
+              - column:
+                  name: sort_order
+                  value: 4
+
+        - insert:
+            tableName: question_options
+            columns:
+              - column:
+                  name: question_id
+                  valueComputed: (SELECT id FROM preference_questions WHERE field_name = 'excluded_ingredients')
+              - column:
+                  name: option_key
+                  value: beetroot
+              - column:
+                  name: option_text
+                  value: Свекла
+              - column:
+                  name: emoji
+                  value: "🥬"
+              - column:
+                  name: is_default
+                  value: false
+              - column:
+                  name: sort_order
+                  value: 5
+
+        - insert:
+            tableName: question_options
+            columns:
+              - column:
+                  name: question_id
+                  valueComputed: (SELECT id FROM preference_questions WHERE field_name = 'excluded_ingredients')
+              - column:
+                  name: option_key
+                  value: NOTHING
+              - column:
+                  name: option_text
+                  value: Ничего не исключаю
+              - column:
+                  name: emoji
+                  value: "❌"
+              - column:
+                  name: is_default
+                  value: true
+              - column:
+                  name: sort_order
+                  value: 6
