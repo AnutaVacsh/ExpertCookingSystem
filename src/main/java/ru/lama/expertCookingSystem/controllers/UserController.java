@@ -17,7 +17,7 @@ import java.util.List;
 
 @Slf4j
 @RestController
-@CrossOrigin("*")
+@CrossOrigin(origins = "*", allowCredentials = "false")
 @RequiredArgsConstructor
 public class UserController implements UserApi {
 

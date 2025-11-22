@@ -12,7 +12,7 @@ import ru.lama.expertCookingSystem.dto.response.AuthResponse;
 import ru.lama.expertCookingSystem.services.AuthService;
 
 @RestController
-@CrossOrigin("*")
+@CrossOrigin(origins = "*", allowCredentials = "false")
 @RequiredArgsConstructor
 public class AuthController implements AuthApi {
 
