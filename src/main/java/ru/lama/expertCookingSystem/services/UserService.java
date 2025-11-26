@@ -32,6 +32,11 @@ public class UserService {
   private final DietTypeRepository dietTypeRepository;
   private final RecipeMapper recipeMapper;
 
+  public User getByUserId(Long userId) {
+    return userRepository.findById(userId)
+        .orElseThrow(() -> new RuntimeException("User not found: " + userId));
+  }
+
   public ResponseEntity<ApiResponse<UserProfileResponse>> getProfile(Long userId) {
     try {
       log.info("Getting profile for user: {}", userId);

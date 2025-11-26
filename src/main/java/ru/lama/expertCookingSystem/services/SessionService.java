@@ -52,8 +52,7 @@ public class SessionService {
         user = userOpt.get();
       }
 
-      // Получаем первый вопрос от Drools
-      var firstQuestion = droolsService.getFirstQuestion();
+      var firstQuestion = droolsService.getFirstQuestion(user.getId());
 
       // Создаем сессию с текущим вопросом в currentState
       UserSession session = new UserSession();
@@ -82,7 +81,7 @@ public class SessionService {
   }
 
   @Transactional
-  public ResponseEntity<ApiResponse<Object>> answerQuestion(AnswerRequest request) {
+  public ResponseEntity<ApiResponse<Object>> answerQuestion(Long userId, AnswerRequest request) {
     try {
       log.info("Processing answer for session: {}, question: {}",
           request.sessionId(), request.questionId());
@@ -111,9 +110,10 @@ public class SessionService {
       }
 
       // Получаем следующий вопрос или рецепт от Drools
-      Object result = droolsService.getNextQuestion(request.questionId(), request.answers());
+      Object result = droolsService.getNextQuestion(userId, request.questionId(), request.answers());
 
       // Обновляем сессию
+
       updateSessionAnswers(session, request);
       session.setUpdatedAt(LocalDateTime.now());
       session.setExpiresAt(LocalDateTime.now().plusHours(1));

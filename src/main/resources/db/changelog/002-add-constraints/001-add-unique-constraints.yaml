@@ -9,7 +9,7 @@ databaseChangeLog:
             constraintName: uk_user_preferences_user
         - addUniqueConstraint:
             tableName: recipe_ingredients
-            columnNames: recipe_id, ingredient_id
+            columnNames: recipe_id, ingredient_id, notes
             constraintName: uk_recipe_ingredients
         - addUniqueConstraint:
             tableName: user_recipe_history
@@ -19,3 +19,7 @@ databaseChangeLog:
             tableName: question_options
             columnNames: question_id, option_key
             constraintName: uk_question_options_key
+        - addUniqueConstraint:
+            tableName: ingredients
+            columnNames: name
+            constraintName: uk_ingredients_name

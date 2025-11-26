@@ -27,9 +27,9 @@ public class SessionController implements SessionApi {
   }
 
   @Override
-  public ResponseEntity<ApiResponse<Object>> answerQuestion(AnswerRequest request) {
+  public ResponseEntity<ApiResponse<Object>> answerQuestion(Long useId, AnswerRequest request) {
     log.info("POST /api/sessions/answer - ответ на вопрос в сессии: {}", request.sessionId());
-    return sessionService.answerQuestion(request);
+    return sessionService.answerQuestion(useId, request);
   }
 
   @Override

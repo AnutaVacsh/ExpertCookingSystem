@@ -1,5 +1,6 @@
 package ru.lama.expertCookingSystem.drools.service;
 
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.kie.api.runtime.KieContainer;
@@ -11,6 +12,8 @@ import ru.lama.expertCookingSystem.dto.QuestionDto;
 
 import java.util.Collection;
 import java.util.Optional;
+import ru.lama.expertCookingSystem.entity.User;
+import ru.lama.expertCookingSystem.services.UserService;
 
 @Slf4j
 @Service
@@ -18,17 +21,22 @@ import java.util.Optional;
 public class DroolsEngineService {
 
   private final KieContainer kieContainer;
+  private final UserService userService;
 
   /**
    * Получить первый вопрос
    */
-  public QuestionDto getFirstQuestion() {
+  public QuestionDto getFirstQuestion(Long userId) {
     KieSession kieSession = kieContainer.newKieSession();
     try {
       SessionFact sessionFact = new SessionFact();
       sessionFact.setCurrentState("INITIAL");
 
+      UserPreferencesFact prefFact = createUserPreferencesFact(userId);
+
       kieSession.insert(sessionFact);
+      kieSession.insert(prefFact);
+
       kieSession.fireAllRules();
 
       Optional<QuestionFact> question = findQuestionInSession(kieSession);
@@ -43,9 +51,15 @@ public class DroolsEngineService {
   /**
    * Получить следующий вопрос по ответу
    */
-  public Object getNextQuestion(String previousQuestionId, java.util.List<String> answers) {
+  public Object getNextQuestion(Long userId, String previousQuestionId, List<String> answers) {
+
     KieSession kieSession = kieContainer.newKieSession();
+
     try {
+      // ---- 1. Создаём предпочтения из готового метода ----
+      UserPreferencesFact prefFact = createUserPreferencesFact(userId);
+
+      // ---- 2. Основные факты ----
       SessionFact sessionFact = new SessionFact();
       sessionFact.setCurrentState(previousQuestionId);
 
@@ -53,17 +67,21 @@ public class DroolsEngineService {
       answerFact.setQuestionId(previousQuestionId);
       answerFact.setSelectedAnswers(answers);
 
+      // ---- 3. Вставляем факты ----
+      kieSession.insert(prefFact);
       kieSession.insert(sessionFact);
       kieSession.insert(answerFact);
+
+      // ---- 4. Запускаем правила ----
       kieSession.fireAllRules();
 
+      // ---- 5. Финальный результат ----
       if (sessionFact.isSessionCompleted()) {
-        // Возвращаем ID рекомендованного рецепта
         return sessionFact.getRecommendedRecipeId();
       } else {
-        // Возвращаем следующий вопрос
         Optional<QuestionFact> nextQuestion = findQuestionInSession(kieSession);
-        return nextQuestion.map(this::convertToQuestionDto)
+        return nextQuestion
+            .map(this::convertToQuestionDto)
             .orElseThrow(() -> new RuntimeException("Не удалось получить следующий вопрос"));
       }
 
@@ -102,4 +120,19 @@ public class DroolsEngineService {
       return object instanceof QuestionFact;
     }
   }
+
+  private UserPreferencesFact createUserPreferencesFact(Long userId) {
+    User profile = userService.getByUserId(userId);
+
+    UserPreferencesFact pref = new UserPreferencesFact();
+    pref.setUserId(userId);
+    pref.setDietType(profile.getPreferences().getDietType() != null
+        ? profile.getPreferences().getDietType().getName()
+        : null);
+    pref.setAllergies(profile.getPreferences().getAllergies());
+    pref.setExcludedIngredients(profile.getPreferences().getExcludedIngredients());
+
+    return pref;
+  }
+
 }

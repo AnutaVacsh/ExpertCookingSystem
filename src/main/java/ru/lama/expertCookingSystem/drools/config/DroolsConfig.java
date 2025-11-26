@@ -18,8 +18,10 @@ public class DroolsConfig {
   private final KieServices kieServices = KieServices.Factory.get();
 
   private static final List<String> DRL_FILES = Arrays.asList(
-      "drools/rules/SessionFlowRules.drl",
-      "drools/rules/AllergyRules.drl"
+      "drools/rules/cooking-rules-skip.drl",
+      "drools/rules/cooking-rules-core.drl"
+//      ,
+//      "drools/old/SessionFlowRules.drl"
   );
 
   @Bean
